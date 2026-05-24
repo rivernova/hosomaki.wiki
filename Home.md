@@ -1,6 +1,6 @@
-Hosomaki Roadmap
+# Hosomaki Roadmap
 
-1. Short‑term
+## 1. Short‑term
 
 These are the features that are already taking shape and should land soon.
 * `doctor`
@@ -13,7 +13,7 @@ These are the features that are already taking shape and should land soon.
 
 These are the “quality of life” improvements that make Hosomaki feel more like a real assistant than a log viewer.
 
-2. Medium‑term
+## 2. Medium‑term
 
 These features need more thinking, but the direction is clear.
 * `history`
@@ -26,7 +26,7 @@ These features need more thinking, but the direction is clear.
 
 This phase is about making Hosomaki more useful in daily workflows.
 
-3. Memory Layer
+## 3. Memory Layer
 
 * A bigger milestone, but one that unlocks a lot. For local-only.
 * Local vector database (pgvector or SQLite + embeddings)
@@ -36,7 +36,7 @@ This phase is about making Hosomaki more useful in daily workflows.
 
 This is where Hosomaki starts to feel “aware” of the system over time. No cloud yet.
 
-4. Daemon Mode
+## 4. Daemon Mode
 
 A background service (`hosomakid`) that keeps an eye on the system all the time.
 * Real‑time anomaly detection
@@ -46,7 +46,7 @@ A background service (`hosomakid`) that keeps an eye on the system all the time.
 
 Now Hosomaki starts to look like a lightweight monitoring layer.
 
-5. System‑level tools
+## 5. System‑level tools
 
 These are smaller but very practical additions in my opinion:
 * ports
@@ -55,7 +55,7 @@ These are smaller but very practical additions in my opinion:
 * timers
 * env-check
 
-6. Multi‑provider AI support
+## 6. Multi‑provider AI support
 
 The goal is flexibility and maybe optionally using cloud (I am still considering this one).
 * Local models (Ollama, the current one)
@@ -64,6 +64,6 @@ The goal is flexibility and maybe optionally using cloud (I am still considering
 
 Users choose the backend, Hosomaki adapts to this choice.
 
-7. Long‑term vision
+## 7. Long‑term vision
 
 Just a smart, local companion for Linux systems, with a fully developed UI for people who prefer a visual tool instead of the CLI.
