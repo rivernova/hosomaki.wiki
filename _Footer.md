@@ -1,1 +1,1 @@
-Hosomaki. Your Linux system has a story to tell. Hosomaki is the moment it finally finds its voice.
+Your Linux system has a story to tell. Hosomaki is the moment it finally finds its voice.
