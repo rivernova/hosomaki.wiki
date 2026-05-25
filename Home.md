@@ -56,12 +56,13 @@ These are smaller but very practical additions in my opinion:
 * env-check
 
 ## 6. Multi‑provider AI support
+The goal is flexibility.
 
-The goal is flexibility and maybe optionally using cloud (I am still considering this one).
 * Local models (Ollama, the current one)
 * Remote providers (OpenAI, Anthropic, etc.)
+* Opt-in cloud analysis path so that logs are scrubbed and sanitised locally before
+  anything leaves the machine, analysed by a stateless remote agent
 * Or no AI at all via Insight mode
-
 Users choose the backend, Hosomaki adapts to this choice.
 
 ## 7. Long‑term vision
