@@ -32,7 +32,7 @@ These make Hosomaki useful in daily routines rather than just incident response.
 - `summarise --since <time>` — digest of everything that went wrong in a time window, grouped by severity
 - `compare --service <name> --boot -1` — compare a service's behaviour between the current and previous boot
 - `history` — local log of past explanations so you can revisit insights without re-running the model. Stored in `~/.local/share/hosomaki/`
-- `alias` — save long invocations under short names. Example: `hosomaki alias nginx-errors "explain --service nginx --lines 100"`
+- `alias` — save long invocations under short names. Example: `hosomaki alias nginx-errors "explain --service nginx --lines 100"`. After that, `hosomaki nginx-errors` becomes a real command that internally runs `hosomaki explain --service nginx --lines 100`.
 - `env-check` — scan `/proc/<pid>/environ` for common misconfigurations
 
 ---
@@ -88,6 +88,4 @@ The goal is flexibility without compromising the local-first principle.
 ---
 
 ## Out of scope (decisions made)
-
-- **Insight mode** (AI-free rule-based analysis): dropped. It would require maintaining two parallel implementations of every feature indefinitely. The tools that already do this (logwatch, monit, etc.) are mature. Hosomaki's value is the AI layer.
-- **`hosomaki ask` / chat interface**: not a CLI feature. If a conversational interface is built eventually, it belongs in a UI on top of the daemon, not as a CLI command.
+- **chat interface**: If a conversational interface is built eventually, it belongs in a UI on top of the daemon, not as a CLI command.
