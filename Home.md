@@ -59,7 +59,9 @@ Analyses patterns in your system's historical snapshots and log history to surfa
 hosomaki predict              # analyse current state against history, surface risks
 hosomaki predict --since 7d   # limit pattern analysis to the last 7 days of history
 ```
+**Environment context and RAG**
 
+Currently, host environment data (distro, kernel, package manager, init system, security model) is collected at runtime and injected directly into every prompt as plain text. Once the memory layer exists, environment context becomes a better candidate for retrieval-augmented generation (RAG). Rather than appending the full environment block to every prompt, Hosomaki could store the host profile data as an embedding alongside historical snapshots, retrieve only the fields that are semantically relevant to the current query, and surface richer derived context.
 ---
 
 ## Phase 4: Daemon Mode (`hosomakid`)
