@@ -1,70 +1,75 @@
 # Hosomaki Roadmap
 
-## 1. Short‑term
+---
 
-These are the features that are already taking shape and should land soon.
-* `doctor`
-* `predict`
-* `audit`
-* `trace`
-* time‑bounded explain (`--since`, `--until`)
-* context explain (`--context`)
-* boot‑to‑boot diffs (`--diff`)
+## Phase 1:  Complete the Core
 
-These are the “quality of life” improvements that make Hosomaki feel more like a real assistant than a log viewer.
+The current commands work. This phase makes them complete.
 
-## 2. Medium‑term
+**explain**
+- `--since` / `--until` for time-bounded log queries
+- `--context` to pull logs from multiple related services at once (e.g. nginx + postgresql)
+- `--diff` to compare logs between two boots and explain what changed
+- `audit`
+- `watch <service>`
+- `why <exit-code> --service <name>`
 
-These features need more thinking, but the direction is clear.
-* `history`
-* `alias`
-* `watch`
-* `compare`
-* `why`
-* `summarise`
-* JSON output for scripting and automation
+**Quality of life**
+- `--output json`
+- `hosomaki ports`
+- `hosomaki crons`
+- `hosomaki mounts`
+- `hosomaki timers`
 
-This phase is about making Hosomaki more useful in daily workflows.
+---
 
-## 3. Memory Layer
+## Phase 2: Workflow Tools
 
-* A bigger milestone, but one that unlocks a lot. For local-only.
-* Local vector database (pgvector or SQLite + embeddings)
-* Behavioural drift detection
-* Better explanations for recurring issues
-* Predictions based on machine’s own history
+These make Hosomaki useful in daily routines rather than just incident response.
 
-This is where Hosomaki starts to feel “aware” of the system over time. No cloud yet.
+- `summarise --since <time>`
+- `compare --service <name> --boot -1`
+- `history`
+- `alias`
+- `env-check`
 
-## 4. Daemon Mode
+---
 
-A background service (`hosomakid`) that keeps an eye on the system all the time.
-* Real‑time anomaly detection
-* Instant status and doctor responses
-* Continuous predictions
-* Proactive warnings
+## Phase 3: Memory Layer
 
-Now Hosomaki starts to look like a lightweight monitoring layer.
+The biggest architectural milestone. Everything before this is stateless.
 
-## 5. System‑level tools
+**Storage**
+- SQLite + embeddings via Ollama's `/api/embeddings`
+- pgvector
 
-These are smaller but very practical additions in my opinion:
-* ports
-* crons
-* mounts
-* timers
-* env-check
+**`predict`**
 
-## 6. Multi‑provider AI support
-The goal is flexibility.
+---
 
-* Local models (Ollama, the current one)
-* Remote providers (OpenAI, Anthropic, etc.)
-* Opt-in cloud analysis path so that logs are scrubbed and sanitised locally before
-  anything leaves the machine, analysed by a stateless remote agent
-* Or no AI at all via Insight mode
-Users choose the backend, Hosomaki adapts to this choice.
+## Phase 4: Daemon Mode
 
-## 7. Long‑term vision
+A background service that keeps an eye on the system continuously. Unlocked properly by the memory layer.
 
-Just a smart, local companion for Linux systems, with a fully developed UI for people who prefer a visual tool instead of the CLI.
+- Real-time anomaly detection
+- Proactive warnings before things fail
+- Continuous predictions based on the machine's own history
+- Instant `status` and `doctor` responses
+- daemon becomes the brain, the CLI is just a client
+
+**Note:** Do not underestimate this one
+
+---
+
+## Phase 5: Multi-provider AI Support
+
+- Ollama
+- OpenAI and Anthropic as opt-in remote providers
+- Any OpenAI-compatible endpoint (LM Studio, llama.cpp, vllm, etc.) via a unified interface
+- Opt-in cloud analysis path: logs are scrubbed and sanitised locally before anything leaves the machine, then analysed by a stateless remote agent. The user explicitly enables this. Nothing leaves by default.
+
+---
+
+## Out of scope (decisions made)
+
+- **chat interface**: not a CLI feature. If a conversational interface is built eventually, it belongs in a UI on top of the daemon, not as a CLI command.
