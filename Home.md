@@ -6,7 +6,7 @@
 
 The current commands work. This phase makes them complete.
 
-**explain**
+**explain improvements**
 - `--since` / `--until` for time-bounded log queries
 - `--context` to pull logs from multiple related services at once (e.g. nginx + mongodb + rabbitmq)
 - `--diff` to compare logs between two boots and explain what changed
@@ -15,6 +15,7 @@ The current commands work. This phase makes them complete.
 - `audit` — surfaces system changes: files modified, services added or removed, permission changes, new processes, package updates. Requires a baseline snapshot on first run; subsequent runs diff against it.
 - `watch <service>` — real-time log tailing with live explanation of new errors as they appear
 - `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
+- `trace <process>` — intelligent tracing of a running process: syscalls, resource usage, relevant events, with a plain-language explanation of what it's doing and whether anything looks wrong
 
 - `--output json` on all commands for scripting and automation
 - `hosomaki ports` — listening ports with process names, flags anything unexpected
@@ -48,23 +49,30 @@ The biggest architectural milestone. Everything before this is stateless.
 - Semantic search over past explanations (`hosomaki history "OOM nginx"` surfaces related past incidents even with different wording)
 - Behavioural drift detection across snapshots over time, which is what makes `audit` genuinely useful long-term
 - Better explanations for recurring issues: the model receives previous explanations and whether the issue reappeared, producing progressively sharper answers
-- This is also the foundation `predict` needs to be honest: predicting failures from a single snapshot is pattern matching, not prediction. With history it becomes real.
+- Foundation for honest **prediction**: predicting failures from a single snapshot is just pattern matching. With history it becomes real.
 
-**`predict`** lands here, for that reason.
+**`predict`**
+
+Analyses patterns in your system's historical snapshots and log history to surface potential failures before they happen. The feature only becomes honest when it has enough history to detect patterns that are specific to your machine's behaviour.
+
+```bash
+hosomaki predict              # analyse current state against history, surface risks
+hosomaki predict --since 7d   # limit pattern analysis to the last 7 days of history
+```
 
 ---
 
-## Phase 4: Daemon Mode, `hosomakid`
+## Phase 4: Daemon Mode (`hosomakid`)
 
-A background service that keeps an eye on the system continuously. Unlocked properly by the memory layer.
+A background service that keeps an eye on the system continuously.
 
 - Real-time anomaly detection
 - Proactive warnings before things fail
 - Continuous predictions based on the machine's own history
-- Instant `status` and `doctor` responses (data is always current)
+- Instant `status` and `doctor` responses (data is always current, no fresh collection needed)
 - IPC interface that the CLI talks to: the daemon becomes the brain, the CLI is just a client
 
-**Note:** Do not underestimate this phase, it is hard.
+**Note:**Do not underestimate this phase, it might be the hardest one.
 
 ---
 
@@ -72,7 +80,7 @@ A background service that keeps an eye on the system continuously. Unlocked prop
 
 The goal is flexibility without compromising the local-first principle.
 
-- Ollama (current)
+- Ollama (current, always supported)
 - OpenAI and Anthropic as opt-in remote providers
 - Any OpenAI-compatible endpoint (LM Studio, llama.cpp, vllm, etc.) via a unified interface
 - Opt-in cloud analysis path: logs are scrubbed and sanitised locally before anything leaves the machine, then analysed by a stateless remote agent. The user explicitly enables this. Nothing leaves by default.
