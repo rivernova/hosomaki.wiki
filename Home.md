@@ -15,7 +15,7 @@ The current commands work. This phase makes them complete.
 - `audit` — surfaces system changes: files modified, services added or removed, permission changes, new processes, package updates. Requires a baseline snapshot on first run; subsequent runs diff against it.
 - `watch <service>` — real-time log tailing with live explanation of new errors as they appear
 - `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
-- `trace <process>` — intelligent tracing of a running process: syscalls, resource usage, relevant events, with a plain-language explanation of what it's doing and whether anything looks wrong
+- `trace <process>` — intelligent tracing of a running process: syscalls, resource usage, relevant events.
 
 - `--output json` on all commands for scripting and automation
 - `hosomaki ports` — listening ports with process names, flags anything unexpected
