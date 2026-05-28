@@ -75,7 +75,7 @@ A background service that keeps an eye on the system continuously.
 - Instant `status` and `doctor` responses (data is always current, no fresh collection needed)
 - IPC interface that the CLI talks to: the daemon becomes the brain, the CLI is just a client
 
-**Note:**Do not underestimate this phase, it might be the hardest one.
+>**Note:** Do not underestimate this phase, it might be the hardest one.
 
 ---
 
