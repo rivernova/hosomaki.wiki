@@ -90,5 +90,20 @@ The goal is flexibility without compromising the local-first principle.
 
 ---
 
-## Out of scope (decisions made)
-- **chat interface**: If a conversational interface is built eventually, it belongs in a UI on top of the daemon, not as a CLI command.
+# Phase 6: Native UI Layer
+
+The goal is to provide a graphical interface for users who prefer a visual workflow, while keeping Hosomaki CLI‑first and daemon‑driven.  
+The UI should be usable across all major desktop environments.
+
+- **[GTK4 + Libadwaita](ca://s?q=hosomaki_GTK4_Libadwaita)** for a clean, modern, Linux‑native interface  
+- Should work on GNOME, KDE, XFCE, Cinnamon, MATE, Budgie, COSMIC, and tiling WMs  
+- The UI is a thin client that communicates with `hosomakid`  
+- Dashboard with ystem health, recent explanations, active alerts  
+- Unified log viewer with filters and explanations  
+- File changes, service changes, permission diffs  
+- History for semantic search over past incidents  
+- Predicts risks, trends, recurring patterns  
+- Ports, crons, mounts, timers, env-check  
+
+
+> **Note:** This feature is added *after* the daemon because the UI depends on continuous state, snapshots, drift detection, predictions, and history, all of which only exist once `hosomakid` is running. Before that, a UI would be just a visual wrapper around the CLI.
