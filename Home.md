@@ -4,15 +4,6 @@
 
 ## Phase 1: Complete the Core
 
-The current commands work. This phase makes them complete.
-
-**explain improvements**
-- `--since` / `--until` for time-bounded log queries
-- `--context` to pull logs from multiple related services at once (e.g. nginx + mongodb + rabbitmq)
-- `--diff` to compare logs between two boots and explain what changed
-
-**New commands**
-- `audit` — surfaces system changes: files modified, services added or removed, permission changes, new processes, package updates. Requires a baseline snapshot on first run; subsequent runs diff against it.
 - `watch <service>` — real-time log tailing with live explanation of new errors as they appear
 - `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
 - `trace <process>` — intelligent tracing of a running process: syscalls, resource usage, relevant events.
