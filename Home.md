@@ -6,7 +6,6 @@
 
 - `watch <service>` — real-time log tailing with live explanation of new errors as they appear
 - `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
-- `trace <process>` — intelligent tracing of a running process: syscalls, resource usage, relevant events.
 
 - `--output json` on all commands for scripting and automation
 - `hosomaki ports` — listening ports with process names, flags anything unexpected
@@ -20,6 +19,7 @@
 
 These make Hosomaki useful in daily routines rather than just incident response.
 
+- `trace <process>` — intelligent tracing of a running process: syscalls, resource usage, relevant events.
 - `summarise --since <time>` — digest of everything that went wrong in a time window, grouped by severity
 - `compare --service <name> --boot -1` — compare a service's behaviour between the current and previous boot
 - `history` — local log of past explanations so you can revisit insights without re-running the model. Stored in `~/.local/share/hosomaki/`
