@@ -8,10 +8,10 @@
 - `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
 
 - `--output json` on all commands for scripting and automation
-- `hosomaki ports` — listening ports with process names, flags anything unexpected
-- `hosomaki crons` — parses system and user crontabs, explains what each job does and when it last ran or failed
-- `hosomaki mounts` — mount health, stale NFS mounts, disks approaching thresholds
-- `hosomaki timers` — systemd timer inspection
+- `ports` — listening ports with process names, flags anything unexpected
+- `crons` — parses system and user crontabs, explains what each job does and when it last ran or failed
+- `mounts` — mount health, stale NFS mounts, disks approaching thresholds
+- `timers` — systemd timer inspection
 
 ---
 
