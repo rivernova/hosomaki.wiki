@@ -3,8 +3,6 @@
 ---
 
 ## Phase 1: Complete the Core
-
-- `watch <service>` — real-time log tailing with live explanation of new errors as they appear
 - `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
 
 - `--output json` on all commands for scripting and automation
