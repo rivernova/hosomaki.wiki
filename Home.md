@@ -3,7 +3,6 @@
 ---
 
 ## Phase 1: Complete the Core
-- `why <exit-code> --service <name>` — given a nonzero exit code, pulls surrounding context and explains the failure chain
 
 - `--output json` on all commands for scripting and automation
 - `ports` — listening ports with process names, flags anything unexpected
