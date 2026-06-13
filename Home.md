@@ -2,10 +2,6 @@
 
 ---
 
-## Phase 1: Complete the Core
-
-- `mounts` — mount health, stale NFS mounts, disks approaching thresholds (read-only: `/proc/mounts` and `df` only — no active probes, they can hang on stale NFS)
-
 ## Phase 2: Workflow Tools
 
 - `history` — local log of past explanations so you can revisit insights without re-running the model. Stored in `~/.local/share/hosomaki/`
