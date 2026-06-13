@@ -5,7 +5,6 @@
 ## Phase 1: Complete the Core
 
 - `mounts` — mount health, stale NFS mounts, disks approaching thresholds (read-only: `/proc/mounts` and `df` only — no active probes, they can hang on stale NFS)
-- `explain --pid <pid>` — extends the existing `explain` command with a new input source: collects open files, socket state, and process status from procfs (`/proc/<pid>/fd`, `/proc/<pid>/net/tcp`, `/proc/<pid>/status`) and explains what the process is doing. Read-only, no kernel attachment, no slowdown.
 
 ## Phase 2: Workflow Tools
 
