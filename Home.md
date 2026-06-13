@@ -4,8 +4,6 @@
 
 ## Phase 1: Complete the Core
 
-- `timers` — systemd timer inspection (design output language together with `crons` before implementing either)
-- `crons` — parses system and user crontabs, explains what each job does and when it last ran or failed (design output language together with `timers` before implementing either; scope v1 to classic crontab files only)
 - `mounts` — mount health, stale NFS mounts, disks approaching thresholds (read-only: `/proc/mounts` and `df` only — no active probes, they can hang on stale NFS)
 - `explain --pid <pid>` — extends the existing `explain` command with a new input source: collects open files, socket state, and process status from procfs (`/proc/<pid>/fd`, `/proc/<pid>/net/tcp`, `/proc/<pid>/status`) and explains what the process is doing. Read-only, no kernel attachment, no slowdown.
 
