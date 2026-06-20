@@ -4,7 +4,6 @@
 
 ## Phase 2: Workflow Tools
 
-- `history` — local log of past explanations so you can revisit insights without re-running the model. Stored in `~/.local/share/hosomaki/`
 - `firewall` — explains active firewall rules in plain language and cross-references them against listening ports. Must support `iptables`, `nftables`, `ufw`, and `firewalld`. **Design the abstraction-layer choice and a unified output language across all four backends before implementation** — same prerequisite `timers`/`crons` went through.
 
 ## Phase 3: Memory Layer
