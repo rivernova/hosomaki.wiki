@@ -2,10 +2,6 @@
 
 ---
 
-## Phase 2: Workflow Tools
-
-- `firewall` — explains active firewall rules in plain language and cross-references them against listening ports. Must support `iptables`, `nftables`, `ufw`, and `firewalld`. **Design the abstraction-layer choice and a unified output language across all four backends before implementation** — same prerequisite `timers`/`crons` went through.
-
 ## Phase 3: Memory Layer
 
 The biggest architectural milestone. Everything before this is stateless.
